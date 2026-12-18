@@ -40,7 +40,11 @@ PROMPT = (
 
 def _sanitize_lm_reply(text: str) -> str | None:
     """Reject empty, multi-line, overly long, or off-policy LM outputs."""
-    line = text.strip().split("\n")[0].strip().strip('"').strip("'")
+    lines = [ln.strip().strip('"').strip("'") for ln in text.strip().splitlines() if ln.strip()]
+    if not lines:
+        return None
+    # Skip chatty preambles like "Sure, here is a sentence:"
+    line = lines[1] if len(lines) > 1 and lines[0].endswith(":") else lines[0]
     if not line or len(line) > 160 or len(line.split()) > 28:
         return None
     lower = line.lower()
@@ -62,6 +66,8 @@ def make_reply(action, cause, days_left, visitors, key=None):
             r.raise_for_status()
             clean = _sanitize_lm_reply(r.json().get("response", ""))
             if clean:
+                if days_left is not None and days_left < 14 and "charge" not in clean.lower():
+                    clean += " Please charge it soon."
                 return clean, f"language model {LM}", round((time.perf_counter() - t0) * 1000, 1)
         except Exception:
             _lm_down_until = time.monotonic() + BACKOFF_S

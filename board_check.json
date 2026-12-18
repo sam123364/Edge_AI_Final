@@ -14,8 +14,8 @@
   "gesture_kernel": "c",
   "espnn": "yes",
   "cpu_mhz": 240,
-  "sram_free": 324784,
-  "sram_largest": 262132,
+  "sram_free": 291368,
+  "sram_largest": 233460,
   "psram_size": 8388608,
   "psram_free": 8115756,
   "word_hop": 10,
@@ -35,7 +35,7 @@
    "place": "flash",
    "kernel": "c",
    "warm": {
-    "avg_us": 4315.54,
+    "avg_us": 4315.55,
     "min_us": 4313,
     "max_us": 4320
    },
@@ -51,12 +51,12 @@
    "place": "flash",
    "kernel": "ansi",
    "warm": {
-    "avg_us": 3045.45,
+    "avg_us": 3045.51,
     "min_us": 3044,
-    "max_us": 3050
+    "max_us": 3051
    },
    "cold": {
-    "avg_us": 3052.1,
+    "avg_us": 3052.0,
     "min_us": 3051,
     "max_us": 3057
    },
@@ -67,12 +67,12 @@
    "place": "flash",
    "kernel": "simd",
    "warm": {
-    "avg_us": 2229.16,
+    "avg_us": 2229.17,
     "min_us": 2227,
     "max_us": 2234
    },
    "cold": {
-    "avg_us": 2235.4,
+    "avg_us": 2235.32,
     "min_us": 2233,
     "max_us": 2239
    },
@@ -83,12 +83,12 @@
    "place": "sram",
    "kernel": "c",
    "warm": {
-    "avg_us": 3646.21,
+    "avg_us": 3646.18,
     "min_us": 3643,
     "max_us": 3649
    },
    "cold": {
-    "avg_us": 3656.18,
+    "avg_us": 3656.25,
     "min_us": 3653,
     "max_us": 3658
    },
@@ -100,11 +100,11 @@
    "kernel": "ansi",
    "warm": {
     "avg_us": 2380.85,
-    "min_us": 2378,
+    "min_us": 2379,
     "max_us": 2384
    },
    "cold": {
-    "avg_us": 2390.37,
+    "avg_us": 2390.39,
     "min_us": 2388,
     "max_us": 2393
    },
@@ -115,12 +115,12 @@
    "place": "sram",
    "kernel": "simd",
    "warm": {
-    "avg_us": 688.81,
+    "avg_us": 688.79,
     "min_us": 685,
     "max_us": 691
    },
    "cold": {
-    "avg_us": 698.27,
+    "avg_us": 698.24,
     "min_us": 695,
     "max_us": 700
    },
@@ -131,14 +131,14 @@
    "place": "psram",
    "kernel": "c",
    "warm": {
-    "avg_us": 4126.61,
+    "avg_us": 4126.63,
     "min_us": 4124,
     "max_us": 4132
    },
    "cold": {
-    "avg_us": 4132.22,
-    "min_us": 4131,
-    "max_us": 4137
+    "avg_us": 4132.11,
+    "min_us": 4130,
+    "max_us": 4136
    },
    "error": null
   },
@@ -147,12 +147,12 @@
    "place": "psram",
    "kernel": "ansi",
    "warm": {
-    "avg_us": 2854.66,
+    "avg_us": 2854.69,
     "min_us": 2850,
     "max_us": 2857
    },
    "cold": {
-    "avg_us": 2859.53,
+    "avg_us": 2859.51,
     "min_us": 2855,
     "max_us": 2861
    },
@@ -163,14 +163,14 @@
    "place": "psram",
    "kernel": "simd",
    "warm": {
-    "avg_us": 1357.78,
+    "avg_us": 1357.76,
     "min_us": 1354,
     "max_us": 1363
    },
    "cold": {
-    "avg_us": 1366.57,
+    "avg_us": 1366.59,
     "min_us": 1364,
-    "max_us": 1372
+    "max_us": 1371
    },
    "error": null
   },
@@ -179,12 +179,12 @@
    "place": "flash",
    "kernel": "c",
    "warm": {
-    "avg_us": 4058.85,
+    "avg_us": 4058.86,
     "min_us": 4057,
-    "max_us": 4064
+    "max_us": 4065
    },
    "cold": {
-    "avg_us": 4062.55,
+    "avg_us": 4062.63,
     "min_us": 4061,
     "max_us": 4067
    },
@@ -195,12 +195,12 @@
    "place": "flash",
    "kernel": "ansi",
    "warm": {
-    "avg_us": 2849.04,
+    "avg_us": 2849.05,
     "min_us": 2845,
     "max_us": 2851
    },
    "cold": {
-    "avg_us": 2853.64,
+    "avg_us": 2853.67,
     "min_us": 2849,
     "max_us": 2855
    },
@@ -216,9 +216,9 @@
     "max_us": 2089
    },
    "cold": {
-    "avg_us": 2098.85,
+    "avg_us": 2098.81,
     "min_us": 2097,
-    "max_us": 2103
+    "max_us": 2104
    },
    "error": null
   },
@@ -227,13 +227,13 @@
    "place": "sram",
    "kernel": "c",
    "warm": {
-    "avg_us": 3421.28,
-    "min_us": 3418,
-    "max_us": 3424
+    "avg_us": 3421.3,
+    "min_us": 3419,
+    "max_us": 3425
    },
    "cold": {
-    "avg_us": 3427.14,
-    "min_us": 3425,
+    "avg_us": 3427.11,
+    "min_us": 3424,
     "max_us": 3430
    },
    "error": null
@@ -243,12 +243,12 @@
    "place": "sram",
    "kernel": "ansi",
    "warm": {
-    "avg_us": 2225.97,
+    "avg_us": 2225.96,
     "min_us": 2224,
     "max_us": 2230
    },
    "cold": {
-    "avg_us": 2230.89,
+    "avg_us": 2230.87,
     "min_us": 2229,
     "max_us": 2235
    },
@@ -259,12 +259,12 @@
    "place": "sram",
    "kernel": "simd",
    "warm": {
-    "avg_us": 619.63,
+    "avg_us": 619.62,
     "min_us": 616,
     "max_us": 622
    },
    "cold": {
-    "avg_us": 624.59,
+    "avg_us": 624.6,
     "min_us": 621,
     "max_us": 627
    },
@@ -275,12 +275,12 @@
    "place": "psram",
    "kernel": "c",
    "warm": {
-    "avg_us": 3871.08,
+    "avg_us": 3871.13,
     "min_us": 3864,
     "max_us": 3876
    },
    "cold": {
-    "avg_us": 3878.62,
+    "avg_us": 3878.63,
     "min_us": 3874,
     "max_us": 3880
    },
@@ -296,7 +296,7 @@
     "max_us": 2672
    },
    "cold": {
-    "avg_us": 2674.6,
+    "avg_us": 2674.56,
     "min_us": 2671,
     "max_us": 2677
    },
@@ -307,12 +307,12 @@
    "place": "psram",
    "kernel": "simd",
    "warm": {
-    "avg_us": 1250.2,
+    "avg_us": 1250.21,
     "min_us": 1247,
     "max_us": 1255
    },
    "cold": {
-    "avg_us": 1260.2,
+    "avg_us": 1260.26,
     "min_us": 1258,
     "max_us": 1264
    },
@@ -323,8 +323,13 @@
  "stress": [
   {
    "run": 1,
-   "valid": false,
-   "tail": "NGS word_hop=10 word_thr=0.700 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.750 gest_need=3 gest_cool=2.00 awake=6.00\nplaying 300 s of the door at 1.0x ...\n\n\n======================================================================\nRUN INVALID: something was lost on the way. This is not your algorithm;\ncheck the cable and port, close other programs, and run it again.\n   - the board sent nothing for 30 s\n   - no summary from the board (it reset, or the stream was cut)\n======================================================================\nsaved run_16_stress1.json (marked invalid, not scored)\n"
+   "valid": true,
+   "tail": ": waiting for data)\nbytes: 10,170,013 into the board, 1,787 out of it\nword     recall 0.73 (11/15)  precision 0.58  missed 4  false 8  avg delay 0.518 s\ngesture  recall 1.00 (22/22)  precision 1.00  missed 0  false 0  avg delay 0.675 s\nACTIONS  recall 0.97 (34/35)  precision 1.00  missed 1  wrong/extra 0  avg delay 0.634 s  false wake-ups per streamed hour 0.0\n   cancel   4/4 correct, 0 false\n   dnd      1/1 correct, 0 false\n   message  8/9 correct, 0 false\n   ring     2/2 correct, 0 false\n   urgent   1/1 correct, 0 false\n   visitor  18/18 correct, 0 false\nVALID run, saved run_16_stress1.json\n"
+  },
+  {
+   "run": 2,
+   "valid": true,
+   "tail": ": waiting for data)\nbytes: 10,170,013 into the board, 1,787 out of it\nword     recall 0.73 (11/15)  precision 0.58  missed 4  false 8  avg delay 0.518 s\ngesture  recall 1.00 (22/22)  precision 1.00  missed 0  false 0  avg delay 0.675 s\nACTIONS  recall 0.97 (34/35)  precision 1.00  missed 1  wrong/extra 0  avg delay 0.634 s  false wake-ups per streamed hour 0.0\n   cancel   4/4 correct, 0 false\n   dnd      1/1 correct, 0 false\n   message  8/9 correct, 0 false\n   ring     2/2 correct, 0 false\n   urgent   1/1 correct, 0 false\n   visitor  18/18 correct, 0 false\nVALID run, saved run_16_stress2.json\n"
   }
  ]
 }

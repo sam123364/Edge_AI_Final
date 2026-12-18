@@ -28,8 +28,8 @@ from door_scene import WORD_ACTION, GESTURE_ACTION
 from team_audio import CLASSES as WORDS
 from team_motion import GESTURES
 
-DEFAULTS = dict(word_hop=10, word_thr=0.80, word_need=2, word_cool=1.0,
-                gest_hop=10, gest_thr=0.80, gest_need=2, gest_cool=2.0, awake=6.0)
+DEFAULTS = dict(word_hop=10, word_thr=0.70, word_need=2, word_cool=1.0,
+                gest_hop=10, gest_thr=0.75, gest_need=3, gest_cool=2.0, awake=6.0)
 FS, WIN, HOP, NFFT, MELS, MFCC = 16000, 480, 320, 512, 40, 13
 FRAMES = 49
 

@@ -41,6 +41,8 @@ static bool settingsSet(const char *name, const char *val) {
   return true;
 }
 
+static const int G_KNOCK = 4;        // gesture class index for knock
+
 struct Detector {
   int ignoreA = -1, ignoreB = -1;    // classes that are never an event (_unknown/_silence, or idle)
   int last = -1, run = 0;
@@ -54,7 +56,7 @@ struct Detector {
     last = k;
     // Knocks are short. Two matching windows recover them; keep the stricter
     // setting for waves, which produced repeated false wake-ups with need=2.
-    int required = (gesture && k == 4 && need > 2) ? 2 : need;
+    int required = (gesture && k == G_KNOCK && need > 2) ? 2 : need;
     if (run >= required && t - lastFire >= cool - 1e-3f) { lastFire = t; run = 0; return k; }   // 1 ms tolerance: float rounding
     return -1;
   }
