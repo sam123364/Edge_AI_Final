@@ -1,0 +1,330 @@
+{
+ "info": {
+  "word_model": "qat8",
+  "word_type": "int8",
+  "word_bits": 8,
+  "word_bytes": 43416,
+  "word_place": "flash",
+  "word_kernel": "c",
+  "gesture_model": "qat8",
+  "gesture_type": "int8",
+  "gesture_bits": 8,
+  "gesture_bytes": 41048,
+  "gesture_place": "flash",
+  "gesture_kernel": "c",
+  "espnn": "yes",
+  "cpu_mhz": 240,
+  "sram_free": 324784,
+  "sram_largest": 262132,
+  "psram_size": 8388608,
+  "psram_free": 8115756,
+  "word_hop": 10,
+  "word_thr": "0.700",
+  "word_need": 2,
+  "word_cool": "1.00",
+  "gest_hop": 10,
+  "gest_thr": "0.750",
+  "gest_need": 3,
+  "gest_cool": "2.00",
+  "awake": "6.00"
+ },
+ "settings": "SETTINGS word_hop=10 word_thr=0.700 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.750 gest_need=3 gest_cool=2.00 awake=6.00",
+ "bench": [
+  {
+   "model": "word",
+   "place": "flash",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 4315.54,
+    "min_us": 4313,
+    "max_us": 4320
+   },
+   "cold": {
+    "avg_us": 4322.42,
+    "min_us": 4320,
+    "max_us": 4326
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "flash",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 3045.45,
+    "min_us": 3044,
+    "max_us": 3050
+   },
+   "cold": {
+    "avg_us": 3052.1,
+    "min_us": 3051,
+    "max_us": 3057
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "flash",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 2229.16,
+    "min_us": 2227,
+    "max_us": 2234
+   },
+   "cold": {
+    "avg_us": 2235.4,
+    "min_us": 2233,
+    "max_us": 2239
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "sram",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 3646.21,
+    "min_us": 3643,
+    "max_us": 3649
+   },
+   "cold": {
+    "avg_us": 3656.18,
+    "min_us": 3653,
+    "max_us": 3658
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "sram",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 2380.85,
+    "min_us": 2378,
+    "max_us": 2384
+   },
+   "cold": {
+    "avg_us": 2390.37,
+    "min_us": 2388,
+    "max_us": 2393
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "sram",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 688.81,
+    "min_us": 685,
+    "max_us": 691
+   },
+   "cold": {
+    "avg_us": 698.27,
+    "min_us": 695,
+    "max_us": 700
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "psram",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 4126.61,
+    "min_us": 4124,
+    "max_us": 4132
+   },
+   "cold": {
+    "avg_us": 4132.22,
+    "min_us": 4131,
+    "max_us": 4137
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "psram",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 2854.66,
+    "min_us": 2850,
+    "max_us": 2857
+   },
+   "cold": {
+    "avg_us": 2859.53,
+    "min_us": 2855,
+    "max_us": 2861
+   },
+   "error": null
+  },
+  {
+   "model": "word",
+   "place": "psram",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 1357.78,
+    "min_us": 1354,
+    "max_us": 1363
+   },
+   "cold": {
+    "avg_us": 1366.57,
+    "min_us": 1364,
+    "max_us": 1372
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "flash",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 4058.85,
+    "min_us": 4057,
+    "max_us": 4064
+   },
+   "cold": {
+    "avg_us": 4062.55,
+    "min_us": 4061,
+    "max_us": 4067
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "flash",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 2849.04,
+    "min_us": 2845,
+    "max_us": 2851
+   },
+   "cold": {
+    "avg_us": 2853.64,
+    "min_us": 2849,
+    "max_us": 2855
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "flash",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 2084.32,
+    "min_us": 2082,
+    "max_us": 2089
+   },
+   "cold": {
+    "avg_us": 2098.85,
+    "min_us": 2097,
+    "max_us": 2103
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "sram",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 3421.28,
+    "min_us": 3418,
+    "max_us": 3424
+   },
+   "cold": {
+    "avg_us": 3427.14,
+    "min_us": 3425,
+    "max_us": 3430
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "sram",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 2225.97,
+    "min_us": 2224,
+    "max_us": 2230
+   },
+   "cold": {
+    "avg_us": 2230.89,
+    "min_us": 2229,
+    "max_us": 2235
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "sram",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 619.63,
+    "min_us": 616,
+    "max_us": 622
+   },
+   "cold": {
+    "avg_us": 624.59,
+    "min_us": 621,
+    "max_us": 627
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "psram",
+   "kernel": "c",
+   "warm": {
+    "avg_us": 3871.08,
+    "min_us": 3864,
+    "max_us": 3876
+   },
+   "cold": {
+    "avg_us": 3878.62,
+    "min_us": 3874,
+    "max_us": 3880
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "psram",
+   "kernel": "ansi",
+   "warm": {
+    "avg_us": 2669.79,
+    "min_us": 2666,
+    "max_us": 2672
+   },
+   "cold": {
+    "avg_us": 2674.6,
+    "min_us": 2671,
+    "max_us": 2677
+   },
+   "error": null
+  },
+  {
+   "model": "gesture",
+   "place": "psram",
+   "kernel": "simd",
+   "warm": {
+    "avg_us": 1250.2,
+    "min_us": 1247,
+    "max_us": 1255
+   },
+   "cold": {
+    "avg_us": 1260.2,
+    "min_us": 1258,
+    "max_us": 1264
+   },
+   "error": null
+  }
+ ],
+ "placement_errors": [],
+ "stress": [
+  {
+   "run": 1,
+   "valid": false,
+   "tail": "NGS word_hop=10 word_thr=0.700 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.750 gest_need=3 gest_cool=2.00 awake=6.00\nplaying 300 s of the door at 1.0x ...\n\n\n======================================================================\nRUN INVALID: something was lost on the way. This is not your algorithm;\ncheck the cable and port, close other programs, and run it again.\n   - the board sent nothing for 30 s\n   - no summary from the board (it reset, or the stream was cut)\n======================================================================\nsaved run_16_stress1.json (marked invalid, not scored)\n"
+  }
+ ]
+}
