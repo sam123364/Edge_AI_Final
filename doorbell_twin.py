@@ -72,7 +72,8 @@ class Model:
 
 class Detector:
     """Sliding-window detection with a threshold, agreement in a row, and a cool-down."""
-    def __init__(self, labels, ignore, thr, need, cool):
+    def __init__(self, labels, ignore, thr, need, cool, *, short_knocks=True):
+        self.short_knocks = short_knocks
         self.labels, self.ignore, self.thr, self.need, self.cool = labels, ignore, thr, need, cool
         self.last, self.run, self.last_fire = None, 0, -1e9
 
@@ -83,7 +84,7 @@ class Detector:
             return None
         self.run = self.run + 1 if lab == self.last else 1
         self.last = lab
-        required = 2 if self.labels is GESTURES and lab == "knock" and self.need > 2 else self.need
+        required = 2 if self.short_knocks and lab == "knock" and self.need > 2 else self.need
         if self.run >= required and t - self.last_fire >= self.cool - 1e-3:   # 1 ms tolerance, as on the board
             self.last_fire, self.run = t, 0
             return lab, float(p[k])
@@ -109,12 +110,12 @@ class Door:
         return None
 
 
-def run_twin(team, word_path, gest_path, settings, audio, imu):
+def run_twin(team, word_path, gest_path, settings, audio, imu, *, short_knocks=True):
     S = dict(DEFAULTS, **settings)
     wm, gm = Model(word_path), Model(gest_path)
     mf = features(audio.astype(np.float32) / 32767, FS, WIN, HOP, NFFT, MELS, MFCC).astype(np.float32)
     wd = Detector(WORDS, ("_unknown", "_silence"), S["word_thr"], int(S["word_need"]), S["word_cool"])
-    gd = Detector(GESTURES, ("idle",), S["gest_thr"], int(S["gest_need"]), S["gest_cool"])
+    gd = Detector(GESTURES, ("idle",), S["gest_thr"], int(S["gest_need"]), S["gest_cool"], short_knocks=short_knocks)
     door = Door(S["awake"])
     timeline = []
     for j in range(FRAMES - 1, len(mf), int(S["word_hop"])):

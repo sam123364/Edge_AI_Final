@@ -1,5 +1,20 @@
 # Course Project: The Complete Smart Doorbell
 
+**Team 16 · Team MH** &nbsp; [Windows demo instructions](DEMO.md) · [Assignment 1 battery server](https://github.com/rxchitrx/edge-ai-assignment-1)
+
+For a live run, use the commands in DEMO.md. The generic course examples below omit the runtime placement and kernel overrides. A reset returns both models to flash and C. Pass `--place sram --kernel simd --set word_thr=0.70 gest_thr=0.75 gest_need=3` each time. The twin now uses those three settings by default.
+
+## Offline verification
+
+Run from this directory with the dependencies installed. Use Python 3.13 for the supplied exporter. Its nested f-string fails to parse on Python 3.11. Both model headers are already included.
+
+```powershell
+python -m unittest discover -s tests -v
+python verify_evidence.py
+```
+
+The verifier checks the seven board runs and replays a controlled comparison of the knock rule without writing new board logs. An early stress test failed after 30 seconds without data. After the USB changes it passed 2/2. The notebook uses the kit MFCC implementation of the Assignment 2 feature specification and the team's five quantiser functions from Assignments 3 and 4.
+
 ## Team 16 detection improvement (18 December 2026)
 
 The gesture detector now accepts a knock after two matching windows while
@@ -18,10 +33,13 @@ true actions; false actions; false wake-ups per streamed hour):
 | 2 | 33/35; 0; 0 | 33/35; 0; 0 |
 | 7 | 31/41; 1; 12 | 36/41; 1; 12 |
 
-These are laptop-twin results, not fresh board measurements. Recompile and
-upload the revised sketch, then run valid board days and repeat the stress check
-before using these figures as hardware results. The earlier board run files
-document the previous sketch.
+The final sketch was then run on the board with these settings (19 December 2026).
+Day 1 gave 34/35 and day 2 gave 33/35, with no false actions, and every
+detection matched the twin. Both runs are valid: `run_16_final_v2.json` and
+`run_16_day2_final_v2.json`. The stress check passed 2/2 (`board_check.json`).
+Day 7 has a board run with the previous detector only.
+
+## Original course setup and reference
 
 **AI255TBD Edge AI · Course Project (40 marks)** · Team of four · one ESP32-S3-DevKitC-1 N16R8 per team
 
@@ -150,7 +168,7 @@ always gets through.
    ```
    cd <your Assignment 1 repo>  &&  uvicorn app.main:app --port 8001      # your battery server, now local
    A1_URL=http://127.0.0.1:8001 uvicorn hub.app:app --port 8000          # in this folder
-   python play_scene.py --team <TEAM> --port <PORT> --hub http://localhost:8000
+   python play_scene.py --team <TEAM> --port <PORT> --hub http://127.0.0.1:8000
    ```
    On Windows set the variable first: `set A1_URL=http://127.0.0.1:8001` (cmd) or
    `$env:A1_URL="http://127.0.0.1:8001"` (PowerShell). The hub calls your server exactly as
@@ -163,10 +181,7 @@ always gets through.
    `model/config.json` and `model/model.pt` itself. `A1_MOCK=1` is a stand-in formula **only for
    debugging** the rest; your report and demo must use your own Assignment 1 model. If the hub
    cannot reach your model, `play_scene.py` prints a warning at the start.
-7. Optional: a real language model for the replies. Install Ollama (ollama.com), then
-   `ollama pull qwen2.5:0.5b`. Without it the hub uses a template. **A good template reply earns
-   the same marks as a language model.** If the model is slow (over 5 s), the hub answers from the
-   template and stops asking the model for a minute, so replies never pile up.
+7. Templates are the default. To try optional local replies after installing Ollama and pulling `qwen2.5:0.5b`, set `$env:HUB_LM="qwen2.5:0.5b"` before starting the hub. The default read timeout is 2.5 seconds. Urgent, held and do-not-disturb events always use templates.
 
 ---
 
@@ -288,7 +303,7 @@ Then answer:
 2. Your instructor gives you a **day number you have not seen**. You run, live:
    ```
    python door_scene.py --team <TEAM> --day <N>
-   python play_scene.py --team <TEAM> --port <PORT> --day <N> --hub http://localhost:8000 --tag demo
+   python play_scene.py --team <TEAM> --port <PORT> --day <N> --hub http://127.0.0.1:8000 --place sram --kernel simd --set word_thr=0.70 gest_thr=0.75 gest_need=3 --tag demo
    ```
 3. While it plays, explain what the board is doing. At the end, the score appears.
 4. If the run is **INVALID**, you may run it again (up to twice). An invalid run is never marked down.
